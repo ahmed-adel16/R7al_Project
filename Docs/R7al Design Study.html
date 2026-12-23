@@ -1,0 +1,71 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>R7al · Cairo design study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#0b2d5b;font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:1010px;margin:4vh auto;display:grid;grid-template-columns:405px 1fr;gap:7%;padding:20px}article{background:white;border-radius:32px;overflow:hidden;box-shadow:0 18px 55px #12396720;display:flex;flex-direction:column;height:min(850px,92vh);position:sticky;top:4vh}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header,nav{padding:15px 20px}header strong{font-size:24px;letter-spacing:-1px}strong i{color:#e96111}section{overflow:auto;padding:0 20px 20px;flex:1}button,input,select{font:inherit;color:inherit;border:0;background:none;padding:10px;cursor:pointer;border-radius:12px}button:hover,.on{background:#e0f2fe;color:#075985}nav{border-top:1px solid #dae4ee;padding:10px;font-size:13px;font-weight:650}h1,h2,h3{font-family:Poppins,system-ui;line-height:1.2;letter-spacing:-.04em;margin:16px 0 10px}h1{font-size:36px}h2{font-size:27px}p{margin:6px 0 16px;color:#50637a}small,em{font-size:12px;color:#536981;font-style:normal}b{font-weight:650}.hero{background:#0b2d5b;color:white;border-radius:20px;overflow:hidden;margin:14px 0;padding:18px 18px 0}.hero h2{font-size:34px;margin:4px 0}.hero svg{display:block;width:calc(100% + 36px);margin:0 -18px}.hero small{color:#abe6ff}.cta,input,select,.item{width:100%;padding:14px;border-radius:14px;margin:5px 0}.cta{background:#0b2d5b;color:white;font-weight:650}.item,input,select{background:#f1f5f9;text-align:left}.item{display:flex;justify-content:space-between;align-items:center;gap:8px}.item:after{content:'›';font-size:20px}.item small{display:block}.tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#08638b}.stop{border-left:2px solid #bae6fd;margin-left:7px;padding:10px 0 12px 20px;position:relative}.stop:before{content:'';position:absolute;left:-7px;top:16px;width:12px;height:12px;background:#f97316;border-radius:50%}aside{padding-top:12px}details{margin:12px 0;border-top:1px solid #cbd9e6;padding-top:12px}summary{cursor:pointer;font-weight:700}.entry{display:grid;grid-template-columns:28px 1fr auto;align-items:center;width:100%;text-align:left;font-size:14px;padding:9px 4px}.entry span{color:#54718c}.entry em{font-size:11px}.note{background:#fff2df;padding:14px;border-radius:14px;margin:14px 0;color:#764018}dialog{width:min(365px,92vw);border:0;border-radius:22px;padding:24px;color:inherit}dialog::backdrop{background:#071e3c77}aside .line{flex-wrap:wrap} @media(max-width:780px){main{display:block;margin:0;padding:0}article{position:static;height:100dvh;border-radius:0}aside{padding:24px}}
+</style>
+<main><article><header><strong>R<i>7</i>al</strong><button onclick="detail(10)">Safety & help</button></header><section id="screen"></section><nav id="nav"></nav></article>
+<aside><div class=tag>R7al / Mobile design study</div><h1>One trip, from idea to arrival.</h1><p>Try a Cairo plan on the phone. Save it, open Today and shorten the afternoon. All times and prices are examples. Changes last until you reload.</p>
+<details><summary>What changed from the saved demo?</summary><p>Home, Saved, Trips and Profile become Explore, My trips, Today and Tools. Saved places live with trips. Profile and settings live in Tools. Safety stays within reach. Flights and hotels appear during preparation, while the camera and replanning appear during the visit.</p>
+<p>The original uses Poppins headings, Inter body text, 18 px white cards and 52 px buttons with 14 px corners. This version keeps the rounded shapes and uses navy for primary actions to improve text contrast. Fonts fall back to system fonts offline.</p>
+<div id=colors class=line></div></details>
+<h2>Feature map</h2><p>Choose a feature to see its proposed screen and interaction. The 34-entry matrix sets the scope here. The earlier matrix places community and entry guidance in a limited pilot.</p>
+<div id=index></div><small>Concept previews only. External services, AI, GPS, camera recognition and emergency actions are simulated or described.</small></aside></main>
+<dialog id=modal><div id=info></div><button class=cta onclick="modal.close()">Close</button></dialog>
+<script>
+const groups=['Explore','My trips','Today','Tools'],data=[
+'0|Globe & city search|Rotate the globe or search by name. Show which cities have planning data.',
+'0|Discover attractions|Filter by interest, open a place and save it to My trips.',
+'0|Build an itinerary|Start with a suggested day or describe your interests, pace and budget.',
+'1|Ask R7al|Preview a requested edit and keep other days unchanged.',
+'2|Route & directions|Select a numbered stop to see the next leg and open directions.',
+'1|Saved trips & edits|Reopen a trip, move a visit and save a new version.',
+'1|Budget estimate|Show known costs by category and list missing prices separately.',
+'2|Local transport|Compare walking and driving times for the next leg.',
+'2|Camera-to-Story|Photograph a landmark, confirm a possible match and read or hear its story.',
+'3|Safety & contacts|Show reviewed local numbers and sources. Let the traveler choose whom to call.',
+'0|Traveler stories|Read ratings, publish a visit, comment or report a post.',
+'1|Entry requirements|Choose nationality, dates and destination. Show reviewed guidance with official links.',
+'1|Service links|Open a hotel, transport or restaurant website from the relevant stop.',
+'1|Find flights|Compare departure times, stops and fares before opening an offer.',
+'1|Find accommodation|Filter by area, dates and price. Open the provider for availability.',
+'1|Record expenses|Enter an amount and category to compare actual spending with estimates.',
+'1|Offline downloads|Select a trip and map area, then show download status.',
+'1|Add a booking|Attach a confirmation and review its date and location before adding it.',
+'1|Travel companions|Invite an editor and show who changed each visit.',
+'0|Accessible routes|Set walking limits and step-free preferences. Flag unconfirmed access.',
+'2|Local price guide|Choose a service and area to see sourced price ranges and warning signs.',
+'3|Lost documents|Select the missing document to open a recovery checklist and official contacts.',
+'1|Travel wallet|Organize tickets and documents by trip and date.',
+'2|Travel disruptions|Show affected stops after a delay and preview replacements.',
+'2|Nearby alerts|Show the source, time and affected area of a route alert.',
+'3|Translate offline|Download a language and translate a phrase from the device.',
+'3|Medication rules|Future concept for viewing official medication guidance by destination.',
+'3|Healthcare assistance|Future directory of providers and available assistance.',
+'3|Medical records|Future private storage with explicit selection of records and recipient.',
+'3|Emergency dispatch|Would require a response partner. This preview cannot request help.',
+'1|Reservations & payment|Future provider checkout and confirmation flow.',
+'3|Travel insurance|Future access to policy and provider information.',
+'2|Smart Tour Mode|Keep completed visits, compare remaining stops and accept or reject a shorter day.',
+'1|Medical travel|Anchor transfers and accommodation around confirmed appointments.'].map(s=>s.split('|'))
+const scope=n=>n<=10||n===33?'MVP':n>=27&&n<=32?'Out of scope':n>=12&&n<=15||n===34?'Conditional':'Phase 2'
+const btn=(t,a,c='item')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>',row=n=>btn(data[n-1][1],'detail('+n+')'),list=a=>a.map(row).join('')
+document.getElementById('colors').innerHTML=['#0B2D5B','#38BDF8','#F97316','#F1F5F9'].map(c=>'<small><div style="height:28px;border-radius:7px;background:'+c+'"></div>'+c+'</small>').join('')
+document.getElementById('index').innerHTML=groups.map((g,i)=>'<details open><summary>'+g+'</summary>'+data.map(([k,t],j)=>k==i?btn('<span>'+String(j+1).padStart(2,'0')+'</span>'+t+'<em>'+scope(j+1)+'</em>','detail('+(j+1)+')','entry'):'').join('')+'</details>').join('')
+const pane=document.getElementById('screen')
+let saved=false,stored=false,light=false
+function detail(n){let [k,t,d]=data[n-1];info.innerHTML='<div class=tag>'+groups[k]+' / '+scope(n)+'</div><h2>'+t+'</h2><p>'+d+'</p>'+(n===9?'<div class=note>Sample match · Great Sphinx of Giza</div>'+btn('Confirm & read story','story()'):'')+(n===7?'<b>Sample admission total · '+(light?400:650)+' EGP</b><p>Food and transport excluded.</p>':'');modal.showModal()}
+function story(){info.innerHTML='<div class=tag>Giza / Sample story</div><h2>The Great Sphinx</h2><p>Look at the paws stretching out in front of the monument. The sculptors carved a lion’s body and a human head from the limestone here on the Giza Plateau.</p>'}
+const art='<svg viewBox="0 0 340 118" aria-hidden="true"><circle cx="255" cy="46" r="32" fill="#ffb666"/><path fill="#3987ab" d="M0 91Q140 62 340 85V118H0"/><path fill="#f6ce92" d="M15 103L115 12L201 103M164 101L222 47L295 101"/><path fill="#c87c42" d="M115 12L136 103H201M222 47L238 101H295"/><path fill="#ffdfac" d="M0 95Q100 114 340 87V118H0"/></svg>'
+function stops(cut){return ['09:00 · Giza Pyramids','10:30 · Great Sphinx','12:00 · Lunch in Giza','14:00 · Grand Egyptian Museum'].slice(0,cut?3:4).map(t=>'<div class=stop>'+t+'</div>').join('')}
+function show(i){if(i===1||i===2)light=stored;nav.innerHTML=groups.map((t,j)=>btn(t,'show('+j+')',i===j?'on':'')).join('')
+pane.innerHTML=[
+'<div class=tag>Explore Egypt</div><h2>Where to next?</h2>'+btn('Search cities or browse the globe','detail(1)')+'<div class=hero><small>FEATURED DAY TRIP</small><h2>Cairo & Giza</h2>Ancient Egypt in one day'+art+'</div><h3>Plan your day</h3><label for=pace>Choose a pace</label><select id=pace><option>Full day · 4 stops</option><option>Easy morning · 3 stops</option></select>'+btn('Preview itinerary','light=pace.selectedIndex===1;show(4)','cta')+list([2,20,11]),
+'<h2>My trips</h2>'+(saved?'<div class=tag>Saved · Cairo & Giza</div>'+stops(light)+btn('Start today','show(2)','cta'):'<p>Your saved itineraries will appear here.</p>'+btn('Plan a day in Cairo','show(0)','cta'))+list([4,6,7,16,19])+'<h3>Prepare for travel</h3>'+list([12,13,14,15,17,18,23,34]),
+'<div class=tag>Giza · Sample day</div><h2>Today</h2><p>✓ Pyramids visited · 10:15 am</p>'+stops(light)+btn('Scan a landmark','detail(9)','cta')+(!light?btn('I only have two hours left','show(5)'):'<div class=note>Afternoon free · Lunch ends at 12:15 pm.</div>')+list([5,8,21,24,25]),
+'<h2>Tools</h2><h3>Safety & language</h3>'+list([10,22,26])+'<h3>Account</h3>'+btn('Profile & settings','settings()'),
+'<div class=tag>Day 1 / Preview</div><h2>Cairo & Giza</h2>'+stops(light)+row(7)+btn(light?'Add the museum':'Leave my afternoon free','light=!light;show(4)')+btn('Save to My trips','saved=true;stored=light;show(1)','cta')+btn('Back to Explore','show(0)'),
+'<div class=tag>Smart Tour Mode</div><h2>Finish by 12:15</h2><p>Keep the Sphinx and a quick lunch. Remove the museum because it starts after your deadline.</p>'+stops(true)+'<div class=note>Removed · 14:00 museum visit</div>'+btn('Apply shorter day','stored=true;show(2)','cta')+btn('Keep original plan','show(2)')
+][i];pane.scrollTop=0}
+function settings(){info.innerHTML='<h2>Profile & settings</h2><p>Manage language, currency, notifications and location access.</p>';modal.showModal()}
+show(0)
+</script></html>
+
