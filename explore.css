@@ -1,0 +1,302 @@
+.explore .mapOpen,.reviewBack{background:#e5f4ff;color:#075986;padding:10px 14px;border-radius:24px;font-weight:650}
+.reviewBack{position:fixed;bottom:82px;right:12px;z-index:90;box-shadow:0 3px 15px #08274435}
+.tracker{margin:auto;width:min(540px,96vw);max-height:92dvh;border:none;border-radius:24px;color:#0b2d5b;overscroll-behavior:contain}
+.tracker::backdrop{background:#041e3cb0}
+.trackTop{background:#0b2d5b;color:white;padding:22px}
+.trackTop h2{color:white;font-size:28px}
+.trackTop>small{color:#8ddaff;letter-spacing:2px}
+.trackTop button{float:right;font-size:26px;color:white;width:38px}
+.counts{display:flex;justify-content:space-between;font-size:12px;margin-top:14px}
+.counts b{display:block;font-size:22px}
+.trackFilters{position:sticky;top:0;background:white;padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.trackFilters>*{min-width:0;border:1px solid #d4deeb;border-radius:12px;padding:11px;background:#f6f9fc;color:inherit;font:inherit}
+.trackFilters input{grid-column:1/-1}
+.trackList{padding:0 18px 20px}
+.trackList summary{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;font-weight:650;cursor:pointer;padding:14px 0;border-bottom:1px solid #e3eaf2}
+.trackList small{display:block;color:#526981;font-weight:400}
+.trackList span{background:#edf2f8;padding:5px 8px;border-radius:14px;font-size:11px}
+.trackList .Designed{background:#def7eb;color:#106246}.trackList .Partial{background:#ffefd7;color:#8d4700}.trackList .Planned{background:#e1f2ff;color:#075986}
+.trackList p,.trackList button{padding:10px 0;color:#435b76}
+.trackList button{color:#056798;font-weight:700}
+body{background:#eaf2fa}
+#app:has(.explore){width:min(100%,1080px);height:min(100dvh,940px);background:white;color:var(--navy);box-shadow:0 18px 65px #0b2d5b14}
+.explore{flex:1;overflow:auto;scrollbar-width:none;padding:20px 20px 32px;font:14px/1.4 Inter,system-ui,sans-serif}
+.explore header,.findCity,.shortcuts,.shortcuts button,.shortcuts span,.guide,.guide button,.shelf,.shelf button,.frame small,.tourPhoto,.tourPhoto span,.tourPhoto strong,.dots{display:flex;align-items:center}
+.explore header{gap:11px;margin-bottom:18px}
+.explore header button{padding:0;height:44px;min-width:36px}
+.explore header .portrait{width:46px;height:46px;background:linear-gradient(135deg,#30bafd,#104181);color:white;border-radius:50%;font-size:19px;font-weight:700}
+.explore header small,.frame small{color:#566b82;font-size:13px}
+.explore h2{font:700 19px/1.28 Inter,system-ui,sans-serif;letter-spacing:-.5px}
+.explore .review{margin-left:auto;font-size:12px;font-weight:650;color:#08699c}
+.findCity{width:100%;background:#f2f6fa;gap:12px;color:#536982;padding:0 17px;height:52px;border-radius:16px;font-size:15px}
+.findCity svg{color:#126396}
+.shortcuts{justify-content:space-between;margin:20px -5px}
+.shortcuts button,.guide button{padding:0;flex-direction:column;gap:8px;font-size:12px;font-weight:600}
+.shortcuts button{flex:1}
+.shortcuts span{height:54px;width:54px;justify-content:center;border-radius:18px;color:#10669a;background:#e3f4ff}
+.shortcuts button:first-child span{background:#0b2d5b;color:white}
+.egyptTour{position:relative;touch-action:pan-y}
+.tourPhoto{width:100%;background-position:center 54%;background-size:cover;border-radius:21px;height:clamp(180px,23svh,234px);color:white;padding:22px;text-align:left;align-items:flex-start;justify-content:center;flex-direction:column}
+.tourPhoto b{font-size:27px;letter-spacing:-1px}
+.tourPhoto span{gap:4px;font-size:13px;margin:3px 0 18px}
+.tourPhoto strong{font-size:13px;background:white;color:#0b2d5b;border-radius:12px;padding:11px 13px;gap:6px}
+.dots{position:absolute;right:10px;bottom:4px}
+.dots button{padding:0 4px;height:37px}
+.dots button:after{content:'';display:block;border-radius:10px;width:7px;height:7px;background:#ffffffad;box-shadow:0 1px 3px #0004}
+.dots [aria-pressed=true]:after{width:21px;background:white}
+.guide{margin:17px 0 20px;border:1px solid #e2ebf4;border-radius:18px;padding:14px 0;box-shadow:0 4px 16px #0b2d5b08}
+.guide button{flex:1;gap:6px}
+.guide button+button{border-left:1px solid #e2ebf4}
+.guide svg{color:#0873ab}
+.guide button:nth-child(2) svg{color:#e46414}
+.shelf{justify-content:space-between;margin-bottom:10px}
+.shelf button{height:40px;padding:0;color:#08699c;font-weight:600;gap:3px;font-size:13px}
+.film{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.frame{text-align:left;padding:0}
+.frame span{display:block;aspect-ratio:1.17;border-radius:17px;margin-bottom:9px}
+.frame b{font-size:17px;letter-spacing:-.3px}
+.frame small{gap:4px;margin-top:3px}
+.frame small svg{color:#e56516;flex:none}
+.explore .mark{height:34px;width:34px}
+.explore+.nav{padding-bottom:max(12px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0b2d5b0b;border-top:1px solid #eaf0f6}
+.explore+.nav button{color:#61738b;font-size:12px}
+.explore+.nav .on{color:#076ba8;font-weight:700}
+.explore button:hover{filter:brightness(.94)}
+@media(max-width:799px){#app:has(.explore){max-width:500px;border-radius:0;height:100dvh}}
+@media(min-width:800px){
+.explore{padding:34px 4%}
+.travelBody{display:grid;grid-template-columns:1.05fr 1fr;gap:4%}
+.explore header{margin-bottom:30px}
+.tourPhoto{height:clamp(240px,35vh,380px)}
+.tourPhoto b{font-size:34px}
+.frame span{aspect-ratio:.95}
+.shelf{height:52px;margin-bottom:16px}
+.explore+.nav{padding:14px 15%}
+}
+@media(max-width:360px){.explore{padding:16px 13px}.shortcuts button{font-size:11px}.explore h2{font-size:17px}.tourPhoto{padding:16px}.tourPhoto b{font-size:24px}}
+@media(min-width:800px){.frame span{aspect-ratio:1.13}}
+@media(max-width:799px){.frame span{aspect-ratio:1.38}.guide{margin:14px 0 10px}.shortcuts{margin:17px -5px}.shelf{margin-bottom:6px}.tourPhoto{height:clamp(170px,21svh,220px)}}
+
+/* Shared layout rules for controls inside cards, rows and sheets. */
+#app .scr{min-height:0;min-width:0}
+.scr>*,.dlg>*{flex-shrink:0}
+.row,.card,.hd,.grid>*,.row>*,.card>*{min-width:0}
+.card,.card span,.btn,.dlg{max-width:100%;overflow-wrap:anywhere}
+.btn{height:auto;min-height:48px;padding:10px 14px;line-height:1.25;font-family:Inter,system-ui,sans-serif;text-align:center}
+.btn svg,.ib{flex-shrink:0}
+.row>.btn{flex:1 1 0;width:auto;height:auto!important;min-height:44px;padding:10px 8px}
+.row:has(>.btn){flex-wrap:wrap;gap:10px}
+.row:has(>.btn+.btn)>.btn{flex-basis:105px}
+.btn.w{min-height:40px}
+.btn:not(.o,.n,.r,.w){background:#0673a8}
+.btn.o{color:#086395;border-color:#60b9e4}
+.dlg{max-width:460px;max-height:100%;overflow:auto}
+.ov{grid-template-rows:minmax(0,1fr)}
+.tst{width:max-content;max-width:90%;white-space:normal;text-align:center;pointer-events:none}
+.scr .sc{flex-wrap:wrap;overflow:visible}
+.scr .chip{max-width:100%;height:auto;min-height:40px;white-space:normal;padding:8px 13px}
+.scr .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav button{min-height:44px;justify-content:center}
+#app .nav button{color:#526985}
+#app .nav .on{color:#00669c}
+@media(max-width:480px){
+ #app{width:100%;height:100dvh;border-radius:0}
+ .scr{padding:16px}
+ .scr .sc{gap:6px}
+ .scr .chip{padding:8px 10px}
+ .scr .hd h2{text-align:center;font-size:17px}
+}
+@media(min-width:481px){
+ #app:not(:has(.explore)){width:min(100%,1080px);height:min(100dvh,940px);box-shadow:0 18px 65px #0b2d5b14}
+ #app>.scr{padding:26px max(24px,calc((100% - 660px)/2)) 36px}
+ #app>.nav{padding-inline:12%}
+ #app:is([data-screen=med],[data-screen=search],[data-screen=saved],[data-screen=hot])>.scr{padding-inline:4%}
+ .scr .grid{grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr))}
+}
+@media(min-width:800px){
+ #app[data-screen=med]>.scr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:18px}
+ #app[data-screen=med]>.scr>:not(.wellnessCard){grid-column:1/-1}
+ .wellnessCard{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;padding:20px}
+ .wellnessCard span.sm{justify-self:start}
+ .scr>.hd:first-child h2{font-size:23px}
+ .scr>.hero{padding:26px}
+ #app[data-screen=hot]>.scr>.card.row{padding:20px}
+}
+@media(min-width:501px) and (max-width:799px){
+ #app:has(.explore){max-width:100%;border-radius:0}
+ .explore{padding-inline:5%}
+ .film{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:800px) and (max-height:760px){
+ .explore{padding-block:18px}
+ .explore header{margin-bottom:16px}
+ .tourPhoto{height:clamp(180px,30vh,235px)}
+ .frame span{aspect-ratio:1.45}
+}
+.pul{max-width:100%;overflow:clip}
+.pul i{max-width:100%;max-height:100%}
+#app .wellnessCard b{font-family:Inter,system-ui,sans-serif!important}
+#app[data-screen=med] .hero{background:linear-gradient(115deg,#0b2d5b,#086b96)!important}
+.travelBody>*,.start,.places{min-width:0}
+@media(max-width:350px){.shortcuts button{min-width:0}.shortcuts{margin-inline:0}.shelf h2{font-size:16px}.shelf button{white-space:nowrap}.tourPhoto{padding:12px}.tourPhoto strong{font-size:12px}}
+.desktopMenu{display:none}
+@media(min-width:800px){
+ body{display:block;background:#f6f9fc}
+ body #app[data-screen],body #app[data-screen]:has(.explore),body #app[data-screen]:not(:has(.explore)){
+ width:100%;height:100dvh;max-width:none;border-radius:0;box-shadow:none;background:#f6f9fc;
+ }
+ #app:has(.desktopMenu){--rail:clamp(196px,17vw,264px);padding-left:var(--rail)}
+ .desktopMenu{position:absolute;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;overflow:auto;gap:4px;background:white;border-right:1px solid #dde7f1;padding:20px 14px;color:#435775}
+ .desktopMenu button{flex:none;display:flex;align-items:center;gap:13px;min-height:44px;padding:0 15px;font-size:15px;font-weight:550;border-radius:11px;text-align:left}
+ .desktopMenu button:hover{background:#eef6ff;color:#0b2d5b}
+ .desktopMenu button[aria-current]{background:#0b2d5b;color:white}
+ .desktopMenu button[aria-current] svg{color:#72d5ff}
+ .desktopMenu .brand{font:800 32px/1 system-ui;color:#0b2d5b;letter-spacing:-2px;gap:9px;margin-bottom:18px}
+ .brand i{font-style:normal;color:#ea6416}
+ .brand svg{color:#0676b3}
+ .desktopMenu hr{border:0;border-top:1px solid #e1eaf4;margin:12px 10px}
+ .menuFoot{margin-top:auto;display:grid;gap:4px}
+ #app:has(.desktopMenu)>.nav,.explore .review,.explore header button:last-child{display:none}
+ .explore{padding:clamp(22px,2.4vw,46px) clamp(24px,3.2vw,68px);scrollbar-width:thin}
+ .explore header{margin-bottom:26px}
+ .explore header h2{font-size:23px}
+ .explore header small{font-size:14px}
+ .explore header .portrait{width:50px;height:50px}
+ .travelBody,.start{display:contents}
+ .explore{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;column-gap:20px;row-gap:24px}
+ .explore header,.explore .findCity{grid-row:1;margin:0;align-self:center}
+ .explore .findCity{grid-column:2;background:white;border:1px solid #dbe5f0;justify-self:end;max-width:520px;border-radius:14px}
+ .egyptTour,.places{grid-column:1/-1}
+ .egyptTour{grid-row:2}
+ .tourPhoto{height:clamp(245px,32vh,440px);background-position:center 51%;padding:0 5%;border-radius:22px}
+ .tourPhoto b{font-size:clamp(36px,3.5vw,72px);line-height:1.16;letter-spacing:-1.5px}
+ .tourPhoto span{font-size:17px;gap:7px;margin:12px 0 26px}
+ .tourPhoto strong{font-size:15px;padding:14px 20px}
+ .dots{right:24px;bottom:12px}
+ .dots button{padding:0 8px;height:44px}
+ .shortcuts,.guide{margin:0;background:white;border:1px solid #e0e8f1;border-radius:16px;padding:12px 6px;box-shadow:none}
+ .shortcuts button,.guide button{font-size:14px;gap:7px;min-height:62px;justify-content:center}
+ .shortcuts span,.shortcuts button:first-child span{height:27px;width:32px;background:none;color:#086da5}
+ .shortcuts button+button{border-left:1px solid #e2ebf4}
+ .film{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.5vw,30px)}
+ .shelf{margin:0 0 16px;height:38px}
+ .shelf h2{font-size:24px}
+ .shelf button{font-size:15px}
+ .frame span{aspect-ratio:1.45;margin-bottom:12px}
+ .frame b{font-size:18px}
+ .frame small{font-size:14px}
+ .explore .mark{width:40px;height:40px;top:12px;right:12px}
+ #app>.scr{padding-inline:max(4%,calc((100% - 820px)/2));padding-block:32px}
+ #app[data-screen=med]>.scr{grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
+ #app[data-screen=med]>.scr .wellnessCard{min-width:0}
+ #app[data-screen=exp]>.scr{margin-top:-24px!important}
+ #app[data-screen=exp]>.desktopMenu+div{height:clamp(245px,34vh,460px)!important;padding:32px 5%!important}
+ #app[data-screen=hot]>.scr{padding-inline:max(4%,calc((100% - 960px)/2))!important}
+ #app .scr .grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+ #app .scr .grid .card>div:first-child{height:175px!important}
+ #app .scr>.hd:first-child{min-height:48px}
+ #app .scr .card{box-shadow:0 3px 12px #0b2d5b06}
+ #app .scr .card b{font-family:Inter,system-ui,sans-serif!important}
+ #app button:focus-visible{outline:3px solid #f97316;outline-offset:2px}
+}
+@media(min-width:800px) and (max-width:1120px){
+ .explore{row-gap:18px;column-gap:12px}
+ .shortcuts,.guide{grid-column:1/-1}
+ .shortcuts button,.guide button{flex-direction:row;min-height:40px;font-size:13px}
+ .film{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .frame span{aspect-ratio:1.7}
+}
+@media(min-width:800px) and (max-height:790px){
+ .desktopMenu{padding-block:12px;gap:1px}
+ .desktopMenu button{min-height:40px}
+ .desktopMenu .brand{margin-bottom:6px}
+ .desktopMenu hr{margin-block:7px}
+ .explore{padding-block:20px;row-gap:16px}
+ .tourPhoto{height:clamp(210px,31vh,245px)}
+ .shelf{margin-bottom:10px}
+}
+@media(min-width:800px){
+ .explore .shortcuts,.explore .guide{display:none}
+ .explore .tourPhoto{height:clamp(275px,43vh,540px);background-position:center 36%}
+ .explore .film .frame span{aspect-ratio:1.5}
+ .explore .frame:hover b,.desktopMenu button:hover:not([aria-current]){color:#00659b}
+ .desktopMenu button:focus-visible{outline-offset:-3px}
+}
+@media(min-width:1121px) and (max-height:800px){
+ .explore .tourPhoto{height:clamp(235px,39vh,310px)}
+ .explore .film .frame span{aspect-ratio:1.7}
+}
+.explore header .myPlanner,.planBanner button{display:flex;align-items:center;justify-content:center;gap:7px;background:#0b2d5b;color:white;padding:0 15px;border-radius:12px;font-weight:650;margin-left:auto;font-size:14px;white-space:nowrap}
+.planBanner{padding:20px;background:#0b2d5b;color:white;border-radius:18px;display:grid;grid-template-columns:1fr auto;gap:5px}
+.planBanner h3{color:white;font-size:21px}
+.planBanner button{background:white;color:#0b2d5b;grid-column:2;grid-row:1/3;height:44px}
+.plannerGrid,.planGroup,.plannerGrid>div{display:grid;align-content:start;gap:14px;min-width:0}
+.planGroup{margin-block:8px}
+.planToggle{color:#075f91;background:#e5f5ff;font-weight:650;min-height:44px;padding:0 12px;border-radius:12px}
+.planGroup:first-child .card{border-color:#bcdcee}
+@media(min-width:1000px){
+ #app[data-screen=planner]>.scr{padding-inline:4%}
+ .plannerGrid{grid-template-columns:1.25fr 1fr;gap:28px}
+}
+@media(max-width:799px){
+ .explore header{flex-wrap:wrap;gap:6px}
+ .explore header .myPlanner{font-size:12px;padding:0 9px}
+ .explore header .review{font-size:11px;margin:0}
+ .planBanner{grid-template-columns:1fr}
+ .planBanner button{grid-area:auto;margin:8px 0 0;justify-self:start}
+}
+@media(max-width:380px){.explore header .myPlanner svg{display:none}.explore header .portrait{width:36px;height:36px}.explore header small{font-size:11px}}
+@media(min-width:800px) and (max-height:880px){
+ .desktopMenu{padding-block:12px;gap:2px}
+ .desktopMenu .brand{margin-bottom:8px}
+ .desktopMenu hr{margin-block:7px}
+}
+@media(max-width:420px){
+ .explore header .review{order:5;width:100%;height:28px;text-align:right}
+ .explore header{margin-bottom:6px}
+}
+.activityClock{margin-top:7px;color:#075989;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+.activityClock strong{font-size:17px;color:#0b2d5b;white-space:nowrap}
+@media(max-width:450px){#schedule .card{flex-wrap:wrap;gap:8px}#schedule .sp{flex-basis:145px}#schedule .planToggle{margin-left:auto}}
+.launchArt{width:100%;height:100%;background:#00132d url(assets/launch.png) center/cover no-repeat;position:relative;padding:0}
+ .launchLockup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:white;white-space:nowrap;font:clamp(12px,1.8vh,18px) Inter,system-ui,sans-serif}
+.launchLockup img{display:block;width:min(56vw,26vh);margin:0 auto 14px}
+.desktopMenu .brand img{width:116px;max-width:100%;display:block}
+.mobileBrand{display:none}
+@media(max-width:799px){
+ .explore header .mobileBrand{display:block;width:90px;margin-right:auto}
+ .explore header .portrait,.explore header .portrait+div{display:none}
+ .explore header .myPlanner{margin-left:0}
+}
+@media(max-width:420px){.explore header .mobileBrand{width:78px}}
+
+.tutorial{display:flex;flex-direction:column;height:100%;background:white;overflow:auto}
+.mountain{background:url(assets/discover.png) center bottom/104.28% auto;flex:0 0 64%;padding:clamp(20px,7vh,58px) 20px}
+.mountain .ib{background:#e2e8f0;color:#0f172a;border:0}
+.introCopy{position:relative;flex:1;display:flex;flex-direction:column;padding:24px;gap:14px;margin-top:-28px;border-radius:28px 28px 0 0;background:white}
+.introCopy h1{color:var(--navy);font:750 28px/1.3 Poppins,system-ui,sans-serif;letter-spacing:-.65px}
+.introCopy p{font:15px/1.45 Inter,system-ui,sans-serif;color:#64748b}
+.steps{display:flex;gap:6px;margin:4px 0 10px}
+.steps i{width:8px;height:8px;background:#cbd5e1;border-radius:4px}
+.steps i:first-child{width:22px;background:var(--sky)}
+#app[data-screen=onb] .btn{background:var(--sky);margin-top:auto;min-height:54px;font-weight:600}
+#app .nav button{color:#94a3b8}
+#app .nav .on{color:var(--sky)}
+#app .shortcuts button>span:first-child{background:#e0f2fe;color:var(--navy);width:58px;height:58px}
+#app .shortcuts button:first-child>span{background:var(--navy);color:white}
+.explore .findCity{background:#fff;border:1px solid #e2e8f0;color:#64748b}
+@media(max-width:799px){#app:has(.explore){background:#f8fafc}}
+@media(min-aspect-ratio:3/5){
+ .launchArt{background-size:auto 108%;isolation:isolate;overflow:hidden}
+ .launchArt:before{content:'';position:absolute;inset:-35px;z-index:-1;background:url(assets/launch.png) center/cover;filter:blur(35px) brightness(.55)}
+ .launchArt:after{content:'';position:absolute;inset:0;z-index:-1;background:url(assets/launch.png) center/auto 108% no-repeat;mask:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);width:46.3dvh;margin:auto}
+ .tutorial{flex-direction:row}
+ .mountain{flex:1 1 55%;background-size:cover;background-position:center 46%}
+ .introCopy{flex:1 1 45%;margin:0;justify-content:center;padding:clamp(24px,5vw,96px);border-radius:0}
+ #app .introCopy .btn{margin:24px 0 0}
+}
+@media(max-height:710px) and (max-aspect-ratio:3/5){.mountain{flex-basis:56%}.introCopy{gap:9px;padding:18px 24px}}
+@media(max-aspect-ratio: 445/1000){.mountain{background-size:cover}}
+
+.launchLockup img{background:transparent;border-radius:0;padding:0;width:min(62vw,31vh)}
+.desktopMenu .brand img{width:140px}
